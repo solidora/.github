@@ -1,0 +1,5 @@
+# @solidora
+
+## License
+
+[MIT](../LICENSE)
