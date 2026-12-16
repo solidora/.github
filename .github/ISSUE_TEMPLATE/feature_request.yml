@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an idea, an API addition, or a new package
+labels: ["enhancement"]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Related package
+      placeholder: e.g. @solidora/time, a new package, or "not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: What are you trying to do that isn't possible (or is awkward) today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API or approach
+      description: Optional - a sketch of the interface or usage you have in mind.
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd be willing to open a PR for this
