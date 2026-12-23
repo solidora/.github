@@ -59,6 +59,10 @@ or changelog edit.
    registry token is stored in any repository, and npm versions carry a provenance
    attestation.
 3. A maintainer approves each staged npm version (2FA required) before it becomes installable.
+4. If a TypeScript repository has a `playground/` folder, check it once the new version is on
+   npm. When the range in `playground/package.json` doesn't accept the new version (a minor
+   release before 1.0, a major one after), update the range, adapt the scripts to the new API
+   and run them.
 
 `hotfix/*` branches follow the same pipeline, for releasing a fix independently of whatever is
 queued on `main`.
