@@ -53,16 +53,16 @@ or changelog edit.
    package it touches and its changelog entry. Packages are versioned and released
    independently. When a release takes a package outside the peer dependency range of another
    package of the same repository, that range moves to the new version and the dependent gets a
-   patch release in the same PR.
-2. Merging a release PR dry-runs every released package's publish, then publishes them from
+   breaking release in the same PR: a minor one before 1.0, a major one after.
+2. If a TypeScript repository has a `playground/` folder, the release PR also moves it to the new
+   versions, because the published README links to the playground of its own release. If the
+   scripts need the new API, adapt them before merging the release PR, in a PR that also sets the
+   new versions in `playground/package.json`.
+3. Merging a release PR dry-runs every released package's publish, then publishes them from
    CI, the packages others depend on first. Publishing authenticates through GitHub OIDC, so no
    registry token is stored in any repository, and npm versions carry a provenance
    attestation.
-3. A maintainer approves each staged npm version (2FA required) before it becomes installable.
-4. If a TypeScript repository has a `playground/` folder, check it once the new version is on
-   npm. When the range in `playground/package.json` doesn't accept the new version (a minor
-   release before 1.0, a major one after), update the range, adapt the scripts to the new API
-   and run them.
+4. A maintainer approves each staged npm version (2FA required) before it becomes installable.
 
 `hotfix/*` branches follow the same pipeline, for releasing a fix independently of whatever is
 queued on `main`.
