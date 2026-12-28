@@ -61,8 +61,7 @@ or changelog edit.
 3. Merging a release PR dry-runs every released package's publish, then publishes them from
    CI, the packages others depend on first. Publishing authenticates through GitHub OIDC, so no
    registry token is stored in any repository, and npm versions carry a provenance
-   attestation.
-4. A maintainer approves each staged npm version (2FA required) before it becomes installable.
+   attestation. A published version is installable at once, without any further approval.
 
 `hotfix/*` branches follow the same pipeline, for releasing a fix independently of whatever is
 queued on `main`.
